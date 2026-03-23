@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Book Appointment</title>
+    <title>Appointment - City Hospital</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header>
-    <h1>Book Appointment - City Hospital</h1>
+    <h1>City Hospital</h1>
     <nav>
         <a href="index.html">Home</a>
         <a href="appointment.html">Appointment</a>
@@ -16,39 +16,26 @@
 </header>
 
 <div class="container">
+    <h2>Book Appointment</h2>
 
-    <div class="card">
-        <h2>Appointment Form</h2>
-
-        <input type="text" id="name" placeholder="Enter your name"><br>
-        <input type="number" id="age" placeholder="Enter your age"><br>
+    <form id="form" onsubmit="event.preventDefault(); bookAppointment();">
+        <input type="text" id="name" placeholder="Enter your name">
+        <input type="number" id="age" placeholder="Enter your age">
+        <input type="tel" id="mobile" placeholder="Enter your mobile number">
 
         <select id="doctor">
             <option value="">Select Doctor</option>
-            <option>Dr. Reddy - Cardiologist</option>
-            <option>Dr. Priya - Pediatrician</option>
-            <option>Dr. Sharma - Orthopedic</option>
-        </select><br>
+            <option value="Dr. Rao - Cardiologist">Dr. Rao (Cardiologist)</option>
+            <option value="Dr. Sharma - Neurologist">Dr. Sharma (Neurologist)</option>
+            <option value="Dr. Priya - Orthopedic">Dr. Priya (Orthopedic)</option>
+        </select>
 
-        <input type="date" id="date"><br>
+        <input type="date" id="date">
 
-        <button onclick="bookAppointment()">Book Appointment</button>
-
-        <!-- Book another -->
-        <button onclick="resetForm()" style="display:none;" id="anotherBtn">
-            Book Another Appointment
-        </button>
-
-        <p id="message"></p>
-    </div>
-
+        <button type="submit">Book Appointment</button>
+    </form>
 </div>
 
-<footer>
-    <p>© 2026 City Hospital</p>
-</footer>
-
 <script src="script.js"></script>
-
 </body>
 </html>

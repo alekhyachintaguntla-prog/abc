@@ -1,38 +1,66 @@
 let appointments = JSON.parse(localStorage.getItem("appointments")) || [];
 
 function bookAppointment() {
-    let name = document.getElementById("name").value;
-    let age = document.getElementById("age").value;
-    let doctor = document.getElementById("doctor").value;
+    let name = document.getElementById("name").value.trim();
+    let age = document.getElementById("age").value.trim();
+    let mobile = document.getElementById("mobile").value.trim();
+    let doctorData = document.getElementById("doctor").value;
     let date = document.getElementById("date").value;
 
-    // 🔴 Count appointments for SAME doctor on SAME date
-    let doctorCount = appointments.filter(a => 
+    if (name === "") {
+        alert("Please enter your name");
+        return;
+    }
+
+    if (age === "") {
+        alert("Please enter your age");
+        return;
+    }
+
+    if (mobile === "") {
+        alert("Please enter your mobile number");
+        return;
+    }
+
+    if (!/^\d{10}$/.test(mobile)) {
+        alert("Enter valid 10-digit mobile number");
+        return;
+    }
+
+    if (doctorData === "") {
+        alert("Please select a doctor");
+        return;
+    }
+
+    if (date === "") {
+        alert("Please select a date");
+        return;
+    }
+
+    let [doctor, specialization] = doctorData.split(" - ");
+
+    let doctorCount = appointments.filter(a =>
         a.doctor === doctor && a.date === date
     ).length;
 
     if (doctorCount >= 15) {
-        alert("No vacancies! This doctor already has 15 appointments on this date.");
+        alert("No vacancies! Doctor is fully booked.");
         return;
     }
 
-    // (Optional) Limit per person (max 2 per day)
-    let userCount = appointments.filter(a => 
+    let userCount = appointments.filter(a =>
         a.name === name && a.date === date
     ).length;
 
     if (userCount >= 2) {
-        alert("You can only book 2 appointments per day!");
+        alert("Max 2 bookings per day!");
         return;
     }
 
-    // ✅ Save appointment
-    appointments.push({ name, age, doctor, date });
+    appointments.push({ name, age, mobile, doctor, specialization, date });
     localStorage.setItem("appointments", JSON.stringify(appointments));
 
-    alert("Appointment Booked Successfully!");
-
-    displayAppointments();
+    alert(`Appointment booked with ${doctor} (${specialization})`);
 
     document.getElementById("form").reset();
 }
